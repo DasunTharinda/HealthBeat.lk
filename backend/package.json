@@ -1,0 +1,1 @@
+{"name":"healthbeat-backend","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node --watch --env-file=.env src/server.js","start":"node --env-file=.env src/server.js","test":"node --test"},"dependencies":{"express":"^5.1.0","mysql2":"^3.14.0"},"engines":{"node":">=22.12.0"}}
