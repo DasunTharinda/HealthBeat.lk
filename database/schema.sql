@@ -13,21 +13,25 @@ CREATE TABLE IF NOT EXISTS lab_reports (
  report_id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, report_type ENUM('FBC','FBS') NOT NULL,
  file_path VARCHAR(255) NULL, report_date DATE NULL, upload_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  verification_status ENUM('Pending','Verified') NOT NULL DEFAULT 'Pending', verified_at DATETIME NULL,
+ UNIQUE(report_id,report_type),
  FOREIGN KEY(user_id) REFERENCES users(user_id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS lab_parameters (
  param_id INT AUTO_INCREMENT PRIMARY KEY, report_type ENUM('FBC','FBS') NOT NULL, param_code VARCHAR(20) NOT NULL UNIQUE,
  name_en VARCHAR(100) NOT NULL, name_si VARCHAR(100) NOT NULL, name_ta VARCHAR(100) NOT NULL, unit VARCHAR(30) NOT NULL,
  male_min DECIMAL(8,2) NOT NULL, male_max DECIMAL(8,2) NOT NULL, female_min DECIMAL(8,2) NOT NULL, female_max DECIMAL(8,2) NOT NULL,
+ UNIQUE(param_id,report_type),
  CHECK(male_min <= male_max), CHECK(female_min <= female_max)
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS report_values (
  value_id INT AUTO_INCREMENT PRIMARY KEY, report_id INT NOT NULL, param_id INT NOT NULL,
+ report_type ENUM('FBC','FBS') NOT NULL,
  ocr_raw_value DECIMAL(10,2) NULL,
  -- Pending readings cannot yet have verified values or a clinical classification.
  verified_value DECIMAL(10,2) NULL, status_level ENUM('Low','Normal','High') NULL,
- FOREIGN KEY(report_id) REFERENCES lab_reports(report_id) ON DELETE CASCADE,
- FOREIGN KEY(param_id) REFERENCES lab_parameters(param_id), UNIQUE(report_id,param_id)
+ FOREIGN KEY(report_id,report_type) REFERENCES lab_reports(report_id,report_type) ON DELETE CASCADE,
+ FOREIGN KEY(param_id,report_type) REFERENCES lab_parameters(param_id,report_type),
+ UNIQUE(report_id,param_id)
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS parameter_explanations (
  explanation_id INT AUTO_INCREMENT PRIMARY KEY, param_id INT NOT NULL, status_level ENUM('Low','Normal','High') NOT NULL,
