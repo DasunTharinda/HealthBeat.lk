@@ -1,21 +1,54 @@
 import express from 'express';
-import mysql from 'mysql2/promise';
-import {getHealth} from './health.js';
-const {DB_HOST='127.0.0.1',DB_PORT='3306',DB_USER,DB_PASSWORD,DB_NAME='healthbeat',PORT='5000'}=process.env;
-if (!DB_USER || !DB_PASSWORD) throw new Error('Set DB_USER and DB_PASSWORD in backend/.env.');
-const pool = mysql.createPool({
-    host: DB_HOST,
-    port: Number(DB_PORT),
-    user: DB_USER,
-    password: DB_PASSWORD,
-    database: DB_NAME,
-    connectionLimit: 5,
-    connectTimeout: 4000,
-    charset: 'utf8mb4',
-    allowPublicKeyRetrieval: DB_HOST === '127.0.0.1'
-});
+import cookieParser from 'cookie-parser';
+
+import pool from './config/database.js';
+
+import { getHealth } from './health.js';
+
+import authRoutes from './routes/authRoutes.js';
+
+const PORT = process.env.PORT || '5000';
+
 const app = express();
+
 app.disable('x-powered-by');
-app.get('/api/health',async (_req,res)=>{const result=await getHealth(pool);res.set('Cache-Control','no-store').status(result.status).json(result.body);});
-app.use((_req,res)=>res.status(404).json({error:'Not found'}));
-app.listen(Number(PORT),'127.0.0.1',()=>console.log(`HealthBeat API: http://127.0.0.1:${PORT}/api/health`));
+
+app.use(express.json({ limit: '16kb' }));
+
+app.use(cookieParser());
+
+// Authentication APIs
+
+app.use('/api/auth', authRoutes);
+
+// Health Check API
+
+app.get('/api/health', async (_req, res) => {
+
+    const result = await getHealth(pool);
+
+    res.set('Cache-Control', 'no-store')
+       .status(result.status)
+       .json(result.body);
+
+});
+
+// 404 handler
+
+app.use((_req, res) => {
+
+    res.status(404).json({
+        error: 'Not found'
+    });
+
+});
+
+// Start backend server
+
+app.listen(Number(PORT), '127.0.0.1', () => {
+
+    console.log(
+        `HealthBeat API: http://127.0.0.1:${PORT}/api/health`
+    );
+
+});
