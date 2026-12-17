@@ -19,10 +19,12 @@ import Login from './pages/Login.jsx';
 import Verify2FA from './pages/Verify2FA.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Profile from './pages/Profile.jsx';
+import UploadReport from './pages/UploadReport.jsx';
 
 import './styles.css';
 import './auth.css';
 import './session.css';
+import './report.css';
 
 
 // HealthBeat Icons
@@ -320,6 +322,22 @@ function App() {
 
         navigate('profile');
     }
+
+    // Open medical report upload page
+
+function goUploadReport() {
+
+    if (restoring || logoutRef.current) return;
+
+    if (!user) {
+        goLogin();
+        return;
+    }
+
+    if (sessionNotice === 'unavailable') return;
+
+    navigate('upload-report');
+}
 
 
     // Update frontend user information
@@ -763,18 +781,46 @@ function App() {
 
                 {page === 'dashboard' && user && sessionNotice !== 'unavailable' && (
 
-                    <Dashboard
-                        lang={lang}
-                        user={user}
-                        onHome={goHome}
-                        onProfile={goProfile}
-                        onLogout={handleLogout}
-                        logoutBusy={logoutBusy}
-                    />
+                   <Dashboard
+                    lang={lang}
+                    user={user}
+                    onHome={goHome}
+                    onProfile={goProfile}
+                    onLogout={handleLogout}
+                    onUploadReport={goUploadReport}
+                    logoutBusy={logoutBusy}
+                />
 
                 )}
 
                 {/* User Profile Page */}
+
+                {/* Medical Report Upload Page */}
+
+                {page === 'upload-report' &&
+                    user &&
+                    sessionNotice !== 'unavailable' && (
+
+                        <UploadReport
+                            key={user.user_id}
+                            lang={lang}
+                            logoutBusy={logoutBusy}
+                            onBack={() => {
+                                if (!logoutRef.current) {
+                                    navigate('dashboard');
+                                }
+                            }}
+                            onLogin={() => {
+                                if (
+                                    isCurrentPage('upload-report') &&
+                                    !logoutRef.current
+                                ) {
+                                    clearSession('expired');
+                                }
+                            }}
+                        />
+
+                )}
 
                 {page === 'profile' && user && sessionNotice !== 'unavailable' && (
 

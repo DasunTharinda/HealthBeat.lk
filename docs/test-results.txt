@@ -46,3 +46,220 @@ ok 2 - Sinhala and Tamil labels contain native script
 # skipped 0
 # todo 0
 # duration_ms 69.135614
+
+============================================================
+HEALTHBEAT.LK - PHASE 3.2 TEST RESULTS
+============================================================
+
+Testing period: 14-16 December 2026
+Feature branch: feature/report-upload-ocr
+Environment: Local development
+Data source: Synthetic test reports only
+
+------------------------------------------------------------
+BACKEND AUTOMATED REGRESSION TESTS
+------------------------------------------------------------
+
+Date: 16 December 2026
+Command: npm test
+
+PASS - successful database probe
+PASS - failure is sanitized
+
+Tests: 2
+Passed: 2
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Todo: 0
+Duration: 80.7978 ms
+
+------------------------------------------------------------
+FRONTEND AUTOMATED REGRESSION TESTS
+------------------------------------------------------------
+
+Date: 16 December 2026
+Command: node --test src/messages.test.js
+
+PASS - every language includes every landing page string
+PASS - Sinhala and Tamil labels contain native script
+
+Tests: 2
+Passed: 2
+Failed: 0
+Cancelled: 0
+Skipped: 0
+Todo: 0
+Duration: 73.6546 ms
+
+------------------------------------------------------------
+FRONTEND PRODUCTION BUILD
+------------------------------------------------------------
+
+Command: npm run build
+
+Vite: 7.3.8
+Modules transformed: 47
+Build duration: 505 ms
+Build result: PASS
+
+------------------------------------------------------------
+MANUAL API TEST RESULTS
+------------------------------------------------------------
+
+Missing allowed origin: HTTP 403 - PASS
+Missing authentication: HTTP 401 - PASS
+Missing multipart content: HTTP 415 - PASS
+Missing report file: HTTP 400 - PASS
+Unsupported file type: HTTP 415 - PASS
+Oversized file: HTTP 413 - PASS
+Fake PDF content: HTTP 415 - PASS
+Valid synthetic PNG upload: HTTP 201 - PASS
+
+------------------------------------------------------------
+MANUAL FRONTEND TEST RESULTS
+------------------------------------------------------------
+
+PNG upload: PASS
+JPG upload: PASS
+PDF upload: PASS
+FBC report selection: PASS
+FBS report selection: PASS
+Required report type validation: PASS
+Required file validation: PASS
+Unsupported file rejection: PASS
+Success notification: PASS
+Form reset after upload: PASS
+Dashboard navigation: PASS
+English interface: PASS
+Sinhala interface: PASS
+Tamil interface: PASS
+Localized success messages: PASS
+Localized invalid file messages: PASS
+Samsung Galaxy A55 viewport preview: PASS
+
+------------------------------------------------------------
+DATABASE VERIFICATION
+------------------------------------------------------------
+
+Total report records: 6
+FBC records: 5
+FBS records: 1
+Pending verification records: 6
+Extracted report values: 0
+Laboratory parameters: 0
+
+------------------------------------------------------------
+FILE STORAGE VERIFICATION
+------------------------------------------------------------
+
+Storage directory: backend/storage/reports
+
+PNG files: 4
+JPG files: 1
+PDF files: 1
+Total stored files: 6
+
+Observed database paths match stored filenames.
+
+------------------------------------------------------------
+GIT PRIVACY VERIFICATION
+------------------------------------------------------------
+
+Current branch: feature/report-upload-ocr
+
+git ls-files backend/storage
+Result: No tracked storage files
+
+git check-ignore -v backend/storage/reports/test.pdf
+Result: Storage ignore rule confirmed
+
+git diff --check
+Result: No whitespace errors shown for tracked changes
+Warnings: LF to CRLF conversion warnings
+
+------------------------------------------------------------
+FINAL OBSERVED RESULTS
+------------------------------------------------------------
+
+Existing automated tests: 4 passed, 0 failed
+Frontend production build: PASS
+Manual upload workflow: PASS
+Database persistence: PASS
+File storage: PASS
+Current Git storage privacy checks: PASS
+
+Known issue:
+Possible report content/type mismatch for report ID 5.
+
+Pending:
+Dedicated automated upload tests
+OCR integration
+Laboratory parameter extraction
+Report verification
+Cross-account authorization testing
+Production security validation
+
+These results represent local development testing only.
+They do not constitute a production security audit or
+clinical accuracy assessment.
+
+============================================================
+END OF PHASE 3.2 TEST RESULTS
+============================================================
+
+
+============================================================
+PHASE 3.2.1 - REPORT UPLOAD VALIDATION RESULTS
+============================================================
+
+Testing Date: 18 December 2026
+
+Maximum upload size: 5 MB
+Maximum bytes: 5242880
+
+BOUNDARY TESTING
+
+5242879 bytes: Success observed in test sequence
+5242880 bytes: Success observed in test sequence
+5242881 bytes: Rejected successfully
+
+Individual successful filenames were reset after upload.
+
+DATABASE VERIFICATION
+
+New report records: 2
+Report ID 7: FBC - Pending
+Report ID 8: FBC - Pending
+
+STORAGE VERIFICATION
+
+PNG files: 6
+JPG files: 1
+PDF files: 1
+Total files: 8
+
+AUTOMATED TESTING
+
+Backend health tests passed: 2
+Backend health tests failed: 0
+Backend syntax checks: PASS
+Frontend production build: PASS
+
+GIT PRIVACY CHECK
+
+Environment file ignored: PASS
+Report storage ignored: PASS
+Tracked sensitive storage files: None observed
+
+PENDING
+
+Direct API boundary testing
+OCR integration
+Parameter extraction
+Manual verification
+Cross-account authorization testing
+
+============================================================
+END OF PHASE 3.2.1 TEST RESULTS
+============================================================

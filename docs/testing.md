@@ -1,4 +1,3 @@
-
 # HealthBeat.lk — Testing Log
 
 ## Project Information
@@ -7,8 +6,8 @@
 - Module: TICT3153 Software Engineering
 - Event: ICT Expo 5.0
 - Testing environment: Windows, VS Code, Google Chrome, MySQL Workbench
-- Testing period: 8–11 December 2026
-- Current stage: Phase 2 — Authentication and User Management
+- Testing period: 8–16 December 2026
+- Current stage: Phase 3.2 — Medical Report Upload
 
 PASS indicates an observed successful functional test.
 Not verified indicates insufficient test evidence.
@@ -192,10 +191,13 @@ that all possible security vulnerabilities are absent.
 
 ---
 
-## Pending Automated Testing
+## Automated Regression Testing
 
-Run the existing backend and frontend tests again
-after completing Phase 2.
+The existing backend and frontend tests were rerun on
+16 December 2026 after the report upload implementation.
+Both suites passed (2 tests each), and the frontend build
+completed successfully. See Phase 3.2 below and test-results.txt
+for recorded evidence. The commands for future regression runs are:
 
 Backend:
 
@@ -211,7 +213,7 @@ Frontend:
 Execute these commands from the appropriate
 project directories.
 
-Record the actual output and test date.
+For future runs, record the actual output and test date.
 Do not claim that new automated authentication
 tests have passed unless they were executed.
 
@@ -228,7 +230,8 @@ OTP and session tests are recommended.
 - Full accessibility and usability testing remain pending.
 - Complete native-language translation review is pending.
 - No clinical accuracy or medical safety validation has been completed.
-- Medical report upload, OCR and meal recommendations are outside the current testing scope.
+- Medical report upload has been tested locally using synthetic reports.
+- OCR, laboratory value extraction, report verification and meal recommendations remain outside the current testing scope.
 
 Use synthetic data only during development.
 
@@ -253,6 +256,239 @@ Remaining automated, negative-case, accessibility
 and security tests must be completed before
 production deployment.
 
-Next development phase:
+Subsequent development phase:
 
 Phase 3 — Medical Report Upload and OCR.
+
+---
+
+## Phase 3.2 — Medical Report Upload
+
+### Testing Information
+
+- Testing period: 14–16 December 2026
+- Feature branch: feature/report-upload-ocr
+- Environment: Local development
+- Frontend: React and Vite
+- Backend: Node.js and Express
+- Database: MySQL
+- Test data: Synthetic medical reports only
+
+### Backend API Tests
+
+| ID | Test | Expected result | Actual result |
+|---|---|---|---|
+| R01 | Backend health endpoint | Database connected | PASS |
+| R02 | Upload without allowed origin | HTTP 403 | PASS |
+| R03 | Upload without authentication | HTTP 401 | PASS |
+| R04 | Upload without multipart form data | HTTP 415 | PASS |
+| R05 | Upload without a report file | HTTP 400 | PASS |
+| R06 | Upload unsupported TXT file | HTTP 415 | PASS |
+| R07 | Upload file larger than 10 MB | HTTP 413 | PASS |
+| R08 | Upload text disguised as PDF | HTTP 415 | PASS |
+| R09 | Upload valid synthetic PNG | HTTP 201 | PASS |
+
+### Frontend Functional Tests
+
+| ID | Test | Expected result | Actual result |
+|---|---|---|---|
+| R10 | Open upload page from dashboard | Upload page displayed | PASS |
+| R11 | Upload PNG report | Upload successful | PASS |
+| R12 | Upload JPG report | Upload successful | PASS |
+| R13 | Upload PDF report | Upload successful | PASS |
+| R14 | Submit without report type | Submission prevented | PASS |
+| R15 | Submit without selecting file | Submission prevented | PASS |
+| R16 | Select and submit unsupported file | Validation error displayed | PASS |
+| R17 | Select FBC report type | FBC record created | PASS |
+| R18 | Select FBS report type | FBS record created | PASS |
+| R19 | Successful upload notification | Success message displayed | PASS |
+| R20 | Reset form after upload | File and type fields cleared | PASS |
+| R21 | Return to dashboard | Dashboard displayed | PASS |
+| R22 | Reopen upload page | Upload form displayed | PASS |
+
+### Multilingual and Responsive Tests
+
+| ID | Test | Expected result | Actual result |
+|---|---|---|---|
+| R23 | English upload interface | English labels displayed | PASS |
+| R24 | Sinhala upload interface | Sinhala labels displayed | PASS |
+| R25 | Tamil upload interface | Tamil labels displayed | PASS |
+| R26 | Sinhala success message | Localized message displayed | PASS |
+| R27 | Tamil success message | Localized message displayed | PASS |
+| R28 | Sinhala invalid file message | Localized error displayed | PASS |
+| R29 | Tamil invalid file message | Localized error displayed | PASS |
+| R30 | Mobile viewport | Upload form fits mobile layout | PASS — Samsung Galaxy A55 preview |
+
+Native browser file selection controls may display text
+according to the browser or operating system language.
+
+Full translation accuracy and accessibility remain unverified.
+
+### Database and Storage Verification
+
+| Verification | Observed result |
+|---|---:|
+| Total report records | 6 |
+| FBC records | 5 |
+| FBS records | 1 |
+| Pending verification records | 6 |
+| Extracted report values | 0 |
+| Laboratory parameter records | 0 |
+| Stored report files | 6 |
+| PNG files | 4 |
+| JPG files | 1 |
+| PDF files | 1 |
+
+- Report records were created in the lab_reports table.
+- Uploaded files were stored in backend/storage/reports.
+- Stored filenames use UUID-based names.
+- Observed database file paths matched stored filenames.
+- Uploaded reports remain pending verification.
+- Report dates and verification timestamps were NULL in the inspected records showing those columns (IDs 1–5); ID 6 was not checked for those columns.
+- No OCR-derived laboratory values have been generated.
+
+### Git Privacy Verification
+
+| ID | Test | Actual result |
+|---|---|---|
+| R31 | Confirm feature branch | PASS |
+| R32 | Check tracked report storage files | PASS — no files listed |
+| R33 | Check storage ignore rule | PASS |
+| R34 | Check tracked working-tree whitespace | No whitespace errors shown; LF/CRLF warnings observed |
+
+Commands executed:
+
+    git branch --show-current
+    git status
+    git ls-files backend/storage
+    git check-ignore -v backend/storage/reports/test.pdf
+    git diff --check
+
+The backend/storage directory is excluded by .gitignore.
+
+This confirms the current Git tracking and ignore status.
+It does not establish that sensitive files have never
+appeared in repository history. The staged changes, including
+new files, still require a separate review and whitespace check.
+
+### Automated Regression Tests
+
+Testing date: 16 December 2026
+
+| Test suite | Passed | Failed |
+|---|---:|---:|
+| Backend health tests | 2 | 0 |
+| Frontend language tests | 2 | 0 |
+| Total | 4 | 0 |
+
+Frontend production build: PASS (Vite 7.3.8; 47 modules transformed).
+
+The existing automated tests cover database health logic
+and landing-page translation consistency.
+
+Dedicated automated report upload tests have not yet
+been demonstrated.
+
+### Known Issues and Limitations
+
+- A possible report content/type mismatch for report ID 5 was noted during the prior review; this requires confirmation against the synthetic source file.
+- Report content and the selected report type are not yet automatically compared.
+- OCR extraction is not implemented.
+- Laboratory parameter extraction is not implemented.
+- Clinical interpretation and report verification are not implemented.
+- The My Reports interface remains unavailable.
+- Meal recommendations remain unavailable.
+- Cross-account report access tests remain pending.
+- Complete security and accessibility testing remains pending.
+- Full production deployment has not been validated.
+
+Only synthetic reports should be used during development.
+
+### Phase 3.2 Testing Summary
+
+The medical report upload workflow has been demonstrated
+through local backend and frontend functional testing.
+
+FBC and FBS selections, PDF/JPG/PNG uploads, file
+validation, multilingual messages, database persistence
+and file storage have been observed.
+
+The existing automated regression tests and frontend
+production build completed successfully.
+
+The report upload functionality is ready for final code
+review before proceeding to OCR integration.
+
+Next development stage:
+
+OCR Engine Integration and Laboratory Value Extraction.
+
+---
+
+## Phase 3.2.1 - Report Upload Size Validation Update
+
+Testing Date: 18 December 2026
+Environment: Local Development
+Browser: Google Chrome
+Requirement: FR-3.1
+
+### Configuration Update
+
+Maximum report upload size updated from
+10 MB to 5 MB (5,242,880 bytes).
+
+Backend and frontend validation updated.
+English, Sinhala and Tamil messages updated.
+
+### Boundary Value Testing
+
+| ID | File Size | Observed Result |
+|---|---:|---|
+| R35 | 5242879 bytes | Success observed in test sequence |
+| R36 | 5242880 bytes | Success observed in test sequence |
+| R37 | 5242881 bytes | Rejected successfully |
+
+Successful upload forms reset selected filenames.
+Individual successful file sizes require independent confirmation.
+
+### Database Verification
+
+- New report ID: 7, FBC, Pending
+- New report ID: 8, FBC, Pending
+- Two new records observed.
+
+### File Storage Verification
+
+| File Type | Count |
+|---|---:|
+| PNG | 6 |
+| JPG | 1 |
+| PDF | 1 |
+| Total | 8 |
+
+### Regression Testing
+
+- Backend syntax checks: PASS
+- Backend health tests: 2 passed, 0 failed
+- Frontend production build: PASS
+- Modules transformed: 47
+- Build duration: 533 ms
+
+### Git Privacy Verification
+
+- Environment file ignored: PASS
+- Report storage ignored: PASS
+- No tracked environment or storage files observed.
+
+### Pending Testing
+
+- Dedicated API boundary testing
+- Cross-account authorization testing
+- OCR integration
+- Laboratory parameter extraction
+- Manual verification
+- Production security validation
+
+### Next Development Stage
+
+Phase 3.3 - OCR Engine Integration
