@@ -2,6 +2,7 @@ import React from 'react';
 import { loginMessages } from '../loginMessages.js';
 import { languages } from '../messages.js';
 import { sessionMessages } from '../sessionMessages.js';
+import { reportMessages } from '../reportMessages.js';
 
 function DashboardIcon({ kind }) {
     const paths = {
@@ -20,7 +21,15 @@ function DashboardIcon({ kind }) {
     );
 }
 
-export default function Dashboard({ lang, user, onHome, onProfile, onLogout, logoutBusy }) {
+export default function Dashboard({
+    lang,
+    user,
+    onHome,
+    onProfile,
+    onLogout,
+    onUploadReport,
+    logoutBusy
+}) {
     const t = loginMessages[lang];
     const st = sessionMessages[lang] || sessionMessages.en;
     if (!user) return null;
@@ -44,7 +53,20 @@ export default function Dashboard({ lang, user, onHome, onProfile, onLogout, log
                         <div className="dashboard-icon"><DashboardIcon kind={feature.icon} /></div>
                         <h2>{feature.title}</h2>
                         <p>{feature.description}</p>
-                        <span className="dashboard-pending">{t.comingSoon}</span>
+                        {feature.icon === 'scan' ? (
+    <button
+        type="button"
+        className="primary"
+        onClick={onUploadReport}
+        disabled={logoutBusy}
+    >
+        {(reportMessages[lang] || reportMessages.en).upload}
+    </button>
+) : (
+    <span className="dashboard-pending">
+        {t.comingSoon}
+    </span>
+)}
                     </article>
                 ))}
             </div>

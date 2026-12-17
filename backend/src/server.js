@@ -6,6 +6,7 @@ import pool from './config/database.js';
 import { getHealth } from './health.js';
 
 import authRoutes from './routes/authRoutes.js';
+import reportRoutes from './routes/reportRoutes.js';
 
 const PORT = process.env.PORT || '5000';
 
@@ -20,6 +21,10 @@ app.use(cookieParser());
 // Authentication APIs
 
 app.use('/api/auth', authRoutes);
+
+// Laboratory Report APIs
+
+app.use('/api/reports', reportRoutes);
 
 // Health Check API
 
