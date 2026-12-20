@@ -1,3 +1,4 @@
+import { words } from '../review/history.mjs';
 import React, {
     useState,
     useRef,
@@ -12,6 +13,7 @@ const MAX_FILE_SIZE = 5 * 1024 * 1024;
 export default function UploadReport({
     lang,
     onBack,
+    onUploaded,
     onLogin,
     logoutBusy
 }) {
@@ -78,7 +80,7 @@ export default function UploadReport({
         setBusy(true);
 
         try {
-            await uploadMedicalReport(
+            const result = await uploadMedicalReport(
                 file,
                 reportType,
                 controller.signal
@@ -86,6 +88,10 @@ export default function UploadReport({
 
             if (controller.signal.aborted) return;
 
+            if (onUploaded && result?.report?.report_id) {
+                onUploaded(result.report);
+                return;
+            }
             setSuccess(true);
             setFile(null);
             setReportType('');
@@ -245,7 +251,7 @@ export default function UploadReport({
                 </button>
 
                 <p className="report-pending-note">
-                    {t.pending}
+                    {onUploaded ? words(lang).after : t.pending}
                 </p>
 
             </form>

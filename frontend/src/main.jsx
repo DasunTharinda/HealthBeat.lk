@@ -19,6 +19,8 @@ import Login from './pages/Login.jsx';
 import Verify2FA from './pages/Verify2FA.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import Profile from './pages/Profile.jsx';
+import Reports from './pages/Reports.jsx';
+import { target } from './review/history.mjs';
 import UploadReport from './pages/UploadReport.jsx';
 
 import './styles.css';
@@ -95,6 +97,7 @@ function App() {
 
     const [status, setStatus] = useState('idle');
 
+    const [reportStart,setReportStart] = useState(null);
     const [page, setPage] = useState('home');
 
     const [registration, setRegistration] = useState(null);
@@ -173,6 +176,7 @@ function App() {
 
     // Clear local state; this does not by itself revoke a server session.
     function clearSession(notice = '') {
+        setReportStart(null);
         sessionEpoch.current += 1;
         setUser(null);
         setExpiresAt(null);
@@ -339,6 +343,13 @@ function goUploadReport() {
     navigate('upload-report');
 }
 
+
+    function openReports(report = null) {
+        if (!user || restoring || logoutRef.current || sessionNotice === 'unavailable') return;
+        if (report && !isCurrentPage('upload-report')) return;
+        setReportStart(target(report));
+        navigate('reports');
+    }
 
     // Update frontend user information
 
@@ -788,12 +799,23 @@ function goUploadReport() {
                     onProfile={goProfile}
                     onLogout={handleLogout}
                     onUploadReport={goUploadReport}
+                    onReports={import.meta.env.DEV ? () => openReports() : undefined}
                     logoutBusy={logoutBusy}
                 />
 
                 )}
 
                 {/* User Profile Page */}
+
+                {page === 'reports' && user && sessionNotice !== 'unavailable' && (
+                    <Reports key={user.user_id} lang={lang} start={reportStart}
+                        logoutBusy={logoutBusy} onBack={() => navigate('dashboard')}
+                        onUpload={goUploadReport}
+                        onExpired={() => {
+                            if (isCurrentPage('reports') && !logoutRef.current) clearSession('expired');
+                        }}
+                    />
+                )}
 
                 {/* Medical Report Upload Page */}
 
@@ -802,6 +824,7 @@ function goUploadReport() {
                     sessionNotice !== 'unavailable' && (
 
                         <UploadReport
+                            onUploaded={import.meta.env.DEV ? openReports : undefined}
                             key={user.user_id}
                             lang={lang}
                             logoutBusy={logoutBusy}

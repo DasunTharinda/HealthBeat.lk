@@ -1,3 +1,4 @@
+import { mountHistory } from './routes/reportHistory.js';
 import express from 'express';
 import cookieParser from 'cookie-parser';
 
@@ -6,7 +7,16 @@ import pool from './config/database.js';
 import { getHealth } from './health.js';
 
 import authRoutes from './routes/authRoutes.js';
+
 import reportRoutes from './routes/reportRoutes.js';
+
+import {
+    createOcrRouter
+} from './routes/ocrRoutes.js';
+
+import {
+    requireAuth
+} from './middleware/authMiddleware.js';
 
 const PORT = process.env.PORT || '5000';
 
@@ -14,17 +24,35 @@ const app = express();
 
 app.disable('x-powered-by');
 
-app.use(express.json({ limit: '16kb' }));
+app.use(express.json({
+    limit: '16kb'
+}));
 
 app.use(cookieParser());
+
 
 // Authentication APIs
 
 app.use('/api/auth', authRoutes);
 
-// Laboratory Report APIs
+
+// Laboratory Report Upload APIs
 
 app.use('/api/reports', reportRoutes);
+
+
+// OCR Preview API - Local development only
+
+if (process.env.NODE_ENV !== 'production') {
+
+    mountHistory(app, pool, requireAuth);
+    app.use(
+        '/api/reports',
+        createOcrRouter(pool, requireAuth)
+    );
+
+}
+
 
 // Health Check API
 
@@ -38,7 +66,8 @@ app.get('/api/health', async (_req, res) => {
 
 });
 
-// 404 handler
+
+// 404 Handler
 
 app.use((_req, res) => {
 
@@ -48,12 +77,21 @@ app.use((_req, res) => {
 
 });
 
-// Start backend server
+
+// Start Backend Server
 
 app.listen(Number(PORT), '127.0.0.1', () => {
 
     console.log(
         `HealthBeat API: http://127.0.0.1:${PORT}/api/health`
     );
+
+    if (process.env.NODE_ENV !== 'production') {
+
+        console.log(
+            'HealthBeat OCR Preview API enabled'
+        );
+
+    }
 
 });
