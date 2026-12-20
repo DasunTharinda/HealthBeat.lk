@@ -776,3 +776,21 @@ Phase 3: Medical report upload and OCR pending.
 
 HealthBeat.lk remains a student development project.
 It is not ready for clinical or production use.
+
+
+## Phase 3 | Laboratory reports in local development
+
+Use synthetic data only. The signed-in owner can upload a PNG, JPEG or PDF up to 5 MiB (5,242,880 bytes). PDF processing accepts at most five pages. In Dashboard, choose Upload report and select the matching FBC or FBS type. My reports shows the newest ten uploads first, with Older and Newer controls.
+
+The server preprocesses images with Sharp and reads English text with Tesseract.js. It reads embedded PDF text with PDF.js and uses OCR for pages without extractable text. A partial text layer can omit image content. Compare each reading and unit with the original file. The preview panel shows extracted text and may contain errors.
+
+The supported FBC set consists of WBC, RBC, HGB and PLT. FBS uses a single fasting blood sugar row. Resolve missing or uncertain units from the original. Changing a unit does not convert a value. Check each row, preview, then explicitly save. Edits clear the affected confirmation. Saving is final in this UI. Confirmed by you records a transcription check by the account owner. There is no clinical interpretation.
+
+### Local setup
+
+1. Follow the existing database and authentication setup through migration 005. Back up the database before applying database/migrations/006_verified_values.sql. For a database already migrated through 006, skip this step.
+2. Use the project Node environment with node:sqlite for history tests. Run npm ci in backend and frontend separately. Configure local secrets outside Git. Keep backend/storage private.
+3. Run npm run dev in each directory, in separate terminals. Open http://127.0.0.1:5173/ and sign in. The API listens on 127.0.0.1 port 5000 by default.
+4. Use My reports to reopen a pending review or read saved values. Reopen a stale preview after signing in again if necessary.
+
+The dashboard integration uses Vite DEV. The backend mounts OCR, verification and history routes outside production. A successful frontend build alone does not enable these features in production. See docs/testing.md and docs/test-results.txt for checks and limits.

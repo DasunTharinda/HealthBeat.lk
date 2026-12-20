@@ -263,3 +263,42 @@ Cross-account authorization testing
 ============================================================
 END OF PHASE 3.2.1 TEST RESULTS
 ============================================================
+
+============================================================
+PHASE 3 | OCR, VERIFICATION AND REPORT HISTORY
+Evidence reviewed on 2026-12-20 | Local development
+============================================================
+
+Source: Windows terminal output, browser and MySQL Workbench screenshots.
+Branch: feature/ocr-integration
+
+AUTOMATED
+Backend npm test: 71 passed, 0 failed, 0 skipped.
+Frontend model.test.mjs and history.test.mjs: 10 passed, 0 failed, 0 skipped.
+Combined observed checks: 81 passed. Focused reruns are not counted twice.
+Vite 7.3.8 build: successful, 53 modules transformed, 743 ms.
+The build did not exercise the development-only report workflow.
+
+OBSERVED WITH SYNTHETIC DATA
+- Migration 006 returned five parameter codes. No reference ranges assigned.
+- Report 9: four saved rows and raw units visible in MySQL, status Verified.
+  Three uncertain OCR units required selection. PLT was saved as 250 /µL.
+  This differs from the intended 250 10^9/L fixture. Keep as a discrepancy.
+  Storage preserved the chosen unit. No automatic conversion occurred.
+- Report 10: FBC embedded text, four confirmed rows, matching results
+  including PLT 250 10^9/L. This was a separate upload.
+- Reports 11 and 13: FBS 98.50 mg/dL confirmed and displayed.
+- Report 12: FBS source selected as FBC, mismatch, no review rows.
+- Report 8: no readings extracted from file-size text.
+- Account A: 11 reports across two pages, IDs 11 through 2 then 1.
+- Account B: initially empty, then only 13 confirmed and 12 pending.
+  Account A's newest visible report remained 11 after B's uploads.
+- Signed-out preview showed 401. Unavailable report 999 showed 404.
+
+LIMITS AND OPEN CHECKS
+The two-session check establishes list separation in the UI. Live direct
+API authorization for every operation was not independently established.
+The automated checks include mocks and SQLite. They do not replace MySQL
+integration tests. Direct upload API byte boundaries, live concurrent
+saves, full Tamil/mobile review and clean-checkout installation are not
+confirmed by the evidence reviewed. Production rollout is out of scope.

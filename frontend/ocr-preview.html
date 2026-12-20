@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthBeat.lk | OCR test</title>
+<style>
+body{margin:8vh auto;padding:0 20px;max-width:660px;font:17px/1.55 system-ui;color:#0f3d5e;background:#f2f9fa}
+main{padding:5%;border-radius:18px;background:white;border:1px solid #cce8eb}
+h1{margin:0;font-size:26px}input,button{padding:12px;border-radius:8px;font:inherit;border:1px solid #88a8b6}input{width:110px}button{background:#116a76;color:white;cursor:pointer}button:disabled{opacity:.6}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}a{color:#116a76}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:8px 4px;border-bottom:1px solid #cee3e8}th{color:#116a76}section{overflow:auto}section p{color:#874909}h2{font-size:18px}.uncertain{color:#804600;background:#fff5df}td small{display:block;font-weight:normal}td{font-variant-numeric:tabular-nums}</style>
+<main><a href="/">HealthBeat.lk</a><h1>OCR preview</h1>
+<p>Local test with synthetic reports only. Sign in on this site first. Check all text against the original.</p>
+<form><label>Report ID <input type="number" min="1" max="2147483647" required></label>
+<button>Read report</button></form><p role="status"></p><section></section><pre></pre></main>
+<script type="module">
+const results=document.querySelector('section');
+const form=document.querySelector('form'),output=document.querySelector('pre'),status=document.querySelector('[role=status]');
+window.addEventListener('pagehide',()=>{output.textContent='';results.replaceChildren();});
+form.onsubmit=async event=>{
+ event.preventDefault();
+ output.textContent='';results.replaceChildren();
+ status.textContent='Reading report…';
+ form.querySelector('button').disabled=true;
+ try{
+  const id=form.querySelector('input').valueAsNumber;
+  const response=await fetch('/api/reports/'+id+'/ocr',{method:'POST',credentials:'same-origin',cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok){status.textContent=response.status+' '+(data.message||data.error||'Request failed');return;}
+  status.textContent='Report '+data.report_id+' · '+data.report_type+' · Manual review required';
+  const add=(parent,tag,text)=>{
+    const el=document.createElement(tag);
+    el.textContent=text;
+    parent.append(el);
+    return el;
+  };
+  if(!Array.isArray(data.candidates)){
+    add(results,'p','Parser unavailable. Restart the updated backend.');
+  }else{
+    add(results,'h2','Unverified readings');
+    for(const warning of data.warnings) add(results,'p',warning);
+    const rows=[...data.candidates,...(data.uncertainUnits||[])].sort((a,b)=>a.page-b.page||a.line-b.line);
+    if(rows.length){
+      const table=add(results,'table','');
+      const head=table.insertRow();
+      for(const title of ['Test','Value','Unit','Page / line']) add(head,'th',title);
+      for(const c of rows){
+        const row=table.insertRow();
+        add(row,'td',c.code);
+        add(row,'td',c.value);
+        const unit=add(row,'td',c.rawUnit ? 'Check unit' : (c.unit || 'Missing'));
+        if(c.rawUnit){
+          unit.className='uncertain';
+          add(unit,'small','OCR: '+c.rawUnit);
+        }
+        add(row,'td',c.page+' / '+c.line);
+      }
+    }else add(results,'p','No readings to display. Check the original.');
+  }
+  add(results,'h2','Source text');
+  output.textContent=data.pages.map(p=>'Page '+p.number+' ('+p.method+')\n'+(p.text||'[No text detected]')).join('\n\n');
+ }catch{status.textContent='Check the backend, route and Vite proxy.';}
+ finally{form.querySelector('button').disabled=false;}
+};
+</script></html>

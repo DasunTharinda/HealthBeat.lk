@@ -1,0 +1,28 @@
+const words = {
+ title:['Review readings','අගයන් පරීක්ෂා කරන්න','அளவீடுகளைச் சரிபார்க்கவும்'],
+ note:['Synthetic reports only. Check against the original. Saving is final. Unsaved edits disappear on reload.','කෘත්‍රිම වාර්තා පමණක් භාවිත කරන්න. මුල් වාර්තාව සමඟ සසඳන්න. සුරැකූ පසු සංස්කරණය කළ නොහැක. පිටුව නැවත විවෘත කළ විට නොසුරැකූ වෙනස්කම් මැකේ.','சோதனை அறிக்கைகள் மட்டும். அசலுடன் ஒப்பிடவும். சேமித்த பிறகு திருத்த முடியாது. புதுப்பித்தால் சேமிக்காத மாற்றங்கள் அழியும்.'],
+ save:['Save confirmed readings','තහවුරු කළ අගයන් සුරකින්න','உறுதிப்படுத்திய மதிப்புகளைச் சேமிக்கவும்'],
+ saving:['Saving…','සුරකිමින්…','சேமிக்கிறது…'],
+ saved:['Saved. You confirmed these readings.','ඔබ තහවුරු කළ අගයන් සුරැකිණි.','நீங்கள் உறுதிப்படுத்திய மதிப்புகள் சேமிக்கப்பட்டன.'],
+ already:['Already confirmed. This page only shows the OCR source.','දැනටමත් තහවුරු කර ඇත. මෙහි දැක්වෙන්නේ OCR පෙළ පමණි.','ஏற்கனவே உறுதி செய்யப்பட்டது. இங்கு OCR உரை மட்டுமே காட்டப்படுகிறது.'],
+ blocked:['Saving requires a complete, unambiguous set of supported tests. Check the original and server version.','සුරැකීමට අවශ්‍ය පරීක්ෂණ සියල්ල පැහැදිලිව හඳුනාගත යුතුය. මුල් වාර්තාව සහ server අනුවාදය බලන්න.','சேமிக்க அனைத்து சோதனைகளும் தெளிவாக இருக்க வேண்டும். அசலையும் சேவையகப் பதிப்பையும் சரிபார்க்கவும்.'],
+ failed:['Save unconfirmed. Reopen the report to check its status.','සුරැකීම තහවුරු කළ නොහැක. තත්ත්වය බැලීමට වාර්තාව නැවත විවෘත කරන්න.','சேமிப்பை உறுதிப்படுத்த முடியவில்லை. நிலையைப் பார்க்க அறிக்கையை மீண்டும் திறக்கவும்.'],
+ warning:['Check uncertain units against the original. No unit was inferred.','අපැහැදිලි ඒකක මුල් වාර්තාව සමඟ සසඳන්න. ඒකක අනුමාන කර නැත.','தெளிவற்ற அலகுகளை அசலுடன் ஒப்பிடவும். அலகுகள் ஊகிக்கப்படவில்லை.'],
+ id:['Report ID','වාර්තා අංකය','அறிக்கை எண்'],
+ read:['Open report','වාර්තාව බලන්න','அறிக்கையைத் திறக்கவும்'],
+ wait:['Reading…','කියවමින්…','வாசிக்கிறது…'],
+ clear:['Clear','ඉවත් කරන්න','அகற்று'],
+ value:['Value','අගය','மதிப்பு'],unit:['Unit','ඒකකය','அலகு'],
+ choose:['Check unit','ඒකකය තෝරන්න','அலகைத் தேர்வு செய்க'],
+ checked:['Matches original','මුල් වාර්තාවට ගැළපේ','அசலுடன் பொருந்துகிறது'],
+ page:['Page / line','පිටුව / පේළිය','பக்கம் / வரி'],
+ source:['OCR text','OCR පෙළ','OCR உரை'],
+ empty:['No readings to review. Check the report type and original.','අගයන් හමු නොවීය. වාර්තා වර්ගය සහ මුල් වාර්තාව බලන්න.','அளவீடுகள் கிடைக்கவில்லை. அறிக்கை வகையையும் அசலையும் சரிபார்க்கவும்.'],
+ finish:['Preview checked rows','පරීක්ෂා කළ අගයන් බලන්න','சரிபார்த்தவற்றைப் பார்க்கவும்'],
+ draft:['Local preview only. Nothing has been saved.','පෙරදසුනක් පමණි. කිසිවක් සුරැකී නැත.','முன்னோட்டம் மட்டும். எதுவும் சேமிக்கப்படவில்லை.'],
+ error:['Cannot open report. Check the server or try again.','වාර්තාව විවෘත කළ නොහැක. නැවත උත්සාහ කරන්න.','அறிக்கையைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.'],
+ login:['Sign in again at HealthBeat.lk.','HealthBeat.lk වෙත නැවත පිවිසෙන්න.','HealthBeat.lk இல் மீண்டும் உள்நுழையவும்.'],
+ duplicate:['Repeated test. Check the original before continuing.','එකම පරීක්ෂණය නැවත සඳහන් වේ. මුල් වාර්තාව බලන්න.','ஒரே சோதனை மீண்டும் உள்ளது. அசலைச் சரிபார்க்கவும்.'],
+ format:['Use digits and up to 4 decimal places.','ඉලක්කම් සහ උපරිම දශම ස්ථාන 4ක් භාවිත කරන්න.','எண்களையும் அதிகபட்சம் 4 தசம இடங்களையும் பயன்படுத்தவும்.']
+};
+export const labels = lang => Object.fromEntries(Object.entries(words).map(([k,v])=>[k,v[['en','si','ta'].indexOf(lang)]]));

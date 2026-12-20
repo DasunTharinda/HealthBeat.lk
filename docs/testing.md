@@ -492,3 +492,38 @@ Individual successful file sizes require independent confirmation.
 ### Next Development Stage
 
 Phase 3.3 - OCR Engine Integration
+
+## Phase 3 | OCR, confirmation and report history
+
+Use two dedicated local test accounts in separate browser sessions. Keep all fixtures synthetic. Never commit uploaded copies, database exports, credentials, cookies or screenshots containing private information. The bundled backend/ocr-demo/sample.png is required by the automated tests.
+
+### Repeatable commands from the repository root in PowerShell
+
+```powershell
+npm --prefix backend test
+Push-Location frontend
+node --test src/review/model.test.mjs src/review/history.test.mjs
+npm run build
+Pop-Location
+```
+
+The backend tests include real OCR on synthetic inputs. Verification service tests use a database double and report history tests use in-memory SQLite. The application uses MySQL. The frontend command runs two specific model and history test files. Test totals do not measure clinical accuracy or prove production readiness.
+
+### Manual acceptance checks
+
+| ID | Action | Expected observation |
+| --- | --- | --- |
+| HB3-01 | Upload synthetic files of 5,242,879, 5,242,880 and 5,242,881 bytes through the UI and independently check the upload API in a controlled test environment | Accept the first two valid files. Reject the last with no new report. |
+| HB3-02 | Upload a synthetic FBS PDF as FBC | Mismatch warning, no rows available for confirmation and no save action. |
+| HB3-03 | Upload the matching FBC text PDF | WBC 7.50 10^9/L, RBC 4.80 10^12/L, HGB 14.20 g/dL, PLT 250 10^9/L. |
+| HB3-04 | Upload the matching FBS text PDF | One reading, 98.50 mg/dL. Preserve the final zero. |
+| HB3-05 | Review a synthetic image with damaged exponents | Expose uncertain units, retain readable digits and block confirmation until units are selected. |
+| HB3-06 | Change a checked value, restore it and recheck against the original | Reset the row confirmation and invalidate the previous preview. |
+| HB3-07 | Preview, save, reopen results and compare with MySQL using database/check_006.sql with the test ID | Owner-confirmed status, timestamp, separate raw and confirmed fields, source order, NULL clinical status. |
+| HB3-08 | Open a pending test report in two tabs and confirm it once | The second save cannot overwrite the first. Verify row counts and no duplicate parameters. |
+| HB3-09 | Review history with 11 uploads | Ten newest rows, then one older row. Returning restores the first ten without overlap. |
+| HB3-10 | Compare both accounts before and after a second account uploads | Each sees only its own history. |
+| HB3-11 | Run authorization regression tests for OCR, results and verification | Non-owner, expired and revoked sessions must not receive private data or modify a report. Record live API evidence separately from mock tests. |
+| HB3-12 | Check English, Sinhala and Tamil on desktop and narrow screens | Readable labels, navigation and warnings without clipped controls. |
+
+Keep discrepancies visible in the test log. Check the original file, not just OCR text. Do not infer a missing unit or change a historical row to make a test pass.
