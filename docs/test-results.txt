@@ -302,3 +302,18 @@ The automated checks include mocks and SQLite. They do not replace MySQL
 integration tests. Direct upload API byte boundaries, live concurrent
 saves, full Tamil/mobile review and clean-checkout installation are not
 confirmed by the evidence reviewed. Production rollout is out of scope.
+
+Phase 4 report analysis | Local verification on 2026-12-21
+Phase 4.9 Windows run
+Backend                 184 passed
+Frontend                 43 passed
+Integration               9 passed
+Total                   236 passed, 0 failed, 0 cancelled, 0 skipped, 0 todo
+Vite 7.3.8 build         62 modules, 648 ms, passed
+git diff --check HEAD    Passed for tracked changes before the documentation update
+
+Manual observations from development screenshots
+FBC #10 and FBS #11 showed four and one educational entries respectively in English, Sinhala and Tamil.
+A prior check showed the alternate PLT unit on #9 separately with no conversion.
+Earlier read-only MySQL inventory found five parameters with all bounds NULL.
+Clinical classification remained disabled. These observations do not establish clinical or translation approval.

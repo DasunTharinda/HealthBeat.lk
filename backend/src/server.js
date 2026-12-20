@@ -1,3 +1,4 @@
+import { mountAnalysis } from './routes/analysisRoutes.js';
 import { mountHistory } from './routes/reportHistory.js';
 import express from 'express';
 import cookieParser from 'cookie-parser';
@@ -46,6 +47,7 @@ app.use('/api/reports', reportRoutes);
 if (process.env.NODE_ENV !== 'production') {
 
     mountHistory(app, pool, requireAuth);
+    mountAnalysis(app, pool, requireAuth);
     app.use(
         '/api/reports',
         createOcrRouter(pool, requireAuth)

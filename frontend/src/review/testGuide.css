@@ -1,0 +1,8 @@
+.hb36 .hb48{margin-top:1.5rem;line-height:1.65;overflow-wrap:anywhere}
+.hb36 .hb48 h3{font-size:1.1rem;margin:0}
+.hb36 .hb48 p{margin:.3rem 0 .9rem;color:#405967}
+.hb36 .hb48 details{border-top:1px solid #d6e5ed;padding-inline:.6rem}
+.hb36 .hb48 summary{padding:.8rem 0;color:#125c66;cursor:pointer;min-height:44px}
+.hb36 .hb48 summary:focus-visible{outline:3px solid #12717a;outline-offset:2px}
+.hb36 .hb48 details[open]{background:#f3f9fa;border-radius:.45rem}
+.hb36 .hb48 details p{padding:0 .5rem 1rem;margin:0;max-width:72ch}
