@@ -1,0 +1,14 @@
+.hb44 .hb47-list,.hb44 .hb47-demo ul{list-style:none;padding:0;margin:.5rem 0}
+.hb44 .hb47-list{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))}
+.hb44 .hb47-list li,.hb44 .hb47-demo li{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.hb44 .hb47-list li{background:#fff;padding:.65rem;border:1px solid #d7e4e9;border-radius:.7rem;justify-content:space-between}
+.hb44 .hb47-label{display:inline-block;padding:.22rem .65rem;font-weight:600;background:#e9eff4;color:#344958;font-size:.9rem;border-radius:16px}
+.hb44 .hb47-note{padding-top:.4rem}
+.hb44 .hb47-demo{border-top:1px solid #c8dce5;margin-top:1rem;padding-top:.4rem}
+.hb44 .hb47-demo summary{cursor:pointer;color:#115969;font-weight:650;padding:.7rem 0}
+.hb44 .hb47-demo summary:focus-visible{outline:3px solid #126673;outline-offset:3px}
+.hb44 .hb47-demo li{padding:.45rem 0}
+.hb44 .hb47-demo b{min-width:2rem;font-variant-numeric:tabular-nums}
+.hb44 .hb47-demo .hb47-Low{background:#ffefbf;color:#734310}
+.hb44 .hb47-demo .hb47-Normal{background:#d6f5eb;color:#075940}
+.hb44 .hb47-demo .hb47-High{background:#ffe2e7;color:#931631}

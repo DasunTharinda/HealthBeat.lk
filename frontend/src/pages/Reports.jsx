@@ -1,3 +1,5 @@
+import TestGuide from '../review/TestGuide.jsx';
+import Analysis from '../review/Analysis.jsx';
 import React,{useEffect,useState} from 'react';
 import {words,readHistory,target} from '../review/history.mjs';
 import {labels} from '../review/labels.mjs';
@@ -48,6 +50,8 @@ export default function Reports({lang,start,onBack,onUpload,onExpired,logoutBusy
         <table><thead><tr><th>{w.test}</th><th>{t.value}</th><th>{t.unit}</th></tr></thead>
           <tbody>{data.readings.map(r=><tr key={r.code}><th scope="row">{r.code}</th>
             <td>{r.value??'—'}</td><td>{r.unit??'—'}</td></tr>)}</tbody></table>
+        <Analysis key={data.report_id} report={data} lang={lang} onExpired={onExpired} retryLabel={w.retry} blocked={blocked}/>
+        <TestGuide key={data.report_id} report={data} lang={lang}/>
       </section>:
       <>
         <section className="hb36-box">

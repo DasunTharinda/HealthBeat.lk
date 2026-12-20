@@ -527,3 +527,27 @@ The backend tests include real OCR on synthetic inputs. Verification service tes
 | HB3-12 | Check English, Sinhala and Tamil on desktop and narrow screens | Readable labels, navigation and warnings without clipped controls. |
 
 Keep discrepancies visible in the test log. Check the original file, not just OCR text. Do not infer a missing unit or change a historical row to make a test pass.
+
+## Phase 4 report analysis checks
+
+From the repository root in PowerShell, with project dependencies installed, run each command and check its exit status.
+
+```powershell
+npm --prefix backend test
+node --test frontend/src/review/history.test.mjs frontend/src/review/model.test.mjs frontend/src/review/analysis.test.mjs frontend/src/review/badgeModel.test.mjs frontend/src/review/testGuide.test.mjs
+node --test tests/reportAnalysis.integration.test.mjs
+npm --prefix frontend run build
+git diff --check HEAD
+```
+
+The integration suite connects the frontend request functions to the route handlers using simulated fetch, session middleware and in-memory SQLite. It covers owner changes, pending reports, expired and revoked sessions, stale readings, decimal precision, unit mismatch, unreviewed bounds and guide selection. It does not exercise a browser, real login or a live MySQL connection.
+
+For an optional local catalogue check, run `node --env-file=.env check-analysis.mjs` from the backend directory with the development database configured. The check reads parameter metadata. The SQL inventory in `database/check_007_reference_ranges.sql` is read-only.
+
+### Manual regression checklist
+
+- Use synthetic reports only. Open confirmed FBC and FBS reports in all three languages. Verify four FBC guide entries and one FBS entry. Confirm that changing language leaves readings and units unchanged.
+- With empty bounds, expect missing-range labels. For a PLT entry saved in /µL against 10^9/L, expect a unit mismatch and the original saved text.
+- Expand the colour demo. Verify that only invented examples receive Low, Normal and High labels.
+- At a narrow viewport, check wrapping and keyboard access to each disclosure. After logout, verify that a fresh request cannot retrieve the saved report.
+- Inspect untracked paths separately. After staging, run `git diff --cached --check` and review the full staged diff before committing.

@@ -1,0 +1,8 @@
+.hb36 .hb44{margin-top:1.3rem;padding:1rem 1.2rem;border-radius:12px;background:#f2f7fa;border:1px solid #d6e5ed;color:#193f58}
+.hb36 .hb44 h3{font-size:1.07rem;margin:0 0 .35rem}
+.hb36 .hb44 dl,.hb36 .hb44 p,.hb36 .hb44 dd{margin:0}
+.hb36 .hb44 dl>div{display:flex;flex-wrap:wrap;gap:.2rem 1rem;padding:.5rem 0}
+.hb36 .hb44 dl>div+div{border-top:1px solid #cfdee7}
+.hb36 .hb44 dt{font-weight:650}
+.hb36 .hb44 dd{flex:1 1 18rem;color:#374f62}
+.hb36 .hb44 button{margin:.25rem}

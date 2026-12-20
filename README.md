@@ -794,3 +794,11 @@ The supported FBC set consists of WBC, RBC, HGB and PLT. FBS uses a single fasti
 4. Use My reports to reopen a pending review or read saved values. Reopen a stale preview after signing in again if necessary.
 
 The dashboard integration uses Vite DEV. The backend mounts OCR, verification and history routes outside production. A successful frontend build alone does not enable these features in production. See docs/testing.md and docs/test-results.txt for checks and limits.
+
+## Phase 4 report analysis preview
+
+In local development, open **My reports → View results** for a confirmed synthetic FBC or FBS report. Expand a test name to read its educational description in English, Sinhala or Tamil. The colour demo uses invented values independently of the saved report.
+
+The development API checks ownership and session validity. The UI matches the analysis response against the saved report ID, type, test codes, decimal strings and units. Missing ranges and incompatible units have separate labels. The app keeps the saved units and performs no conversion.
+
+**Clinical classification remains disabled.** Adding database bounds alone cannot activate it. The [reference review](docs/reference-review.md) and translations are drafts. Use synthetic data only. See [testing instructions](docs/testing.md) for checks and limitations.
