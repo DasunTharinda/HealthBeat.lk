@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HealthBeat.lk | Meal plan checks</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f8fa;color:#133b51;margin:0;font:16px/1.55 system-ui}
+header{background:#103d5a;color:white;padding:18px max(5%,calc(50% - 470px))}
+main{width:min(90%,940px);margin:36px auto}h1{font-size:clamp(24px,4vw,34px);margin:0 0 18px}
+h2{font-size:19px;margin:0}section,article{padding:20px;border-radius:14px;border:1px solid #cfdddf;background:white}
+section,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button,select{padding:10px 16px;background:white;border:1px solid #93b5b9;border-radius:8px;font:inherit;color:inherit}
+button{background:#076b75;color:white;cursor:pointer}button:disabled{opacity:.6}
+aside{background:#fff4cc;padding:14px 18px;border-radius:10px;margin:22px 0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:14px;margin-top:18px}
+small{display:block;color:#42626d}p{margin:0;padding:10px 0;border-bottom:1px solid #e3ecee}p:last-child{border:0}
+</style>
+<header><strong>HealthBeat.lk</strong> &nbsp; / &nbsp; Development</header>
+<main><h1>Meal plan checks</h1>
+<section><div><h2>Signed-in API</h2><output aria-live="polite" id="status">Sign in to HealthBeat in this browser first.</output></div>
+<button id="run">Check API</button></section>
+<aside>Demo only · 3 sets of 5 food names for layout testing. No dietary advice. These examples are separate from the API and cannot be saved.</aside>
+<nav><h2>Local examples</h2><select aria-label="Example language"><option value="en">English</option><option value="si">සිංහල</option><option value="ta">தமிழ்</option></select></nav>
+<div id="cards"></div></main>
+<script type="module">
+import {demoMeals} from './src/meals/demoMeals.mjs';
+const find=s=>document.querySelector(s);
+const button=find('#run'),out=find('#status'),select=find('select');
+function show(){
+ const lang=select.value;
+ const labels={en:['Breakfast','Mid-morning','Lunch','Evening snack','Dinner'],
+ si:['උදෑසන','පෙරවරු','දිවා ආහාරය','සවස','රාත්‍රී ආහාරය'],
+ ta:['காலை உணவு','முற்பகல்','மதிய உணவு','மாலை','இரவு உணவு']}[lang];
+ const cards=find('#cards');
+ cards.lang=lang;
+ cards.replaceChildren();
+ for(const plan of demoMeals(lang)){
+    const card=document.createElement('article');
+    const heading=document.createElement('h2');
+    heading.textContent=plan.title;
+    card.append(heading);
+    plan.items.forEach((item,i)=>{
+        const p=document.createElement('p'),small=document.createElement('small');
+        small.textContent=labels[i];
+        p.append(small,item.food_desc);
+        card.append(p);
+    });
+    cards.append(card);
+ }
+}
+select.onchange=show;show();
+button.onclick=async()=>{
+ button.disabled=true;out.textContent='Checking…';
+ try{
+    const lang=select.value;
+    const r=await fetch('/api/meal-plans?lang='+lang,{credentials:'same-origin',cache:'no-store',
+        headers:{'X-HealthBeat':'dashboard'},signal:AbortSignal.timeout(10000)});
+    if(!r.ok){
+       out.textContent='HTTP '+r.status+' · '+({401:'Sign in and retry.',403:'Check the frontend origin.',404:'Check the backend routes.'}[r.status]||'Check the backend.');
+       return;
+    }
+    const body=await r.json();
+    if(body.lang!==lang||!Array.isArray(body.plans))throw Error();
+    out.textContent='HTTP 200 · Eligible plans: '+body.plans.length+' · '+lang;
+ }catch{out.textContent='Check the backend and Vite proxy, then retry.';}
+ finally{button.disabled=false;}
+};
+</script></html>

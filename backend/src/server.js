@@ -1,3 +1,5 @@
+import { mountBookmarks } from './routes/mealBookmarks.js';
+import { mountMealPlans } from './routes/mealPlanRoutes.js';
 import { mountAnalysis } from './routes/analysisRoutes.js';
 import { mountHistory } from './routes/reportHistory.js';
 import express from 'express';
@@ -48,6 +50,8 @@ if (process.env.NODE_ENV !== 'production') {
 
     mountHistory(app, pool, requireAuth);
     mountAnalysis(app, pool, requireAuth);
+    mountMealPlans(app, pool, requireAuth);
+    mountBookmarks(app, pool, requireAuth);
     app.use(
         '/api/reports',
         createOcrRouter(pool, requireAuth)

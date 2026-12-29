@@ -1,3 +1,5 @@
+import MealExplorer from './meals/MealExplorer.jsx';
+import { mealText } from './meals/explorer.mjs';
 import React, {
     useEffect,
     useRef,
@@ -516,6 +518,10 @@ function goUploadReport() {
 
                     <div className="session-header-actions">
                         <LanguageSwitcher lang={lang} setLang={setLang} />
+                        {import.meta.env.DEV && user && ['home','dashboard'].includes(page) && sessionNotice !== 'unavailable' && (
+                            <button type="button" className="session-logout session-logout-header hb-meal-link"
+                                onClick={() => navigate('meals')} disabled={logoutBusy}>{mealText(lang).title}</button>
+                        )}
                         {user && page !== 'profile' && (
                             <button type="button" className="session-logout session-logout-header"
                                 onClick={handleLogout} disabled={logoutBusy}>
@@ -800,12 +806,22 @@ function goUploadReport() {
                     onLogout={handleLogout}
                     onUploadReport={goUploadReport}
                     onReports={import.meta.env.DEV ? () => openReports() : undefined}
+                    onMeals={import.meta.env.DEV ? () => navigate('meals') : undefined}
                     logoutBusy={logoutBusy}
                 />
 
                 )}
 
                 {/* User Profile Page */}
+
+                {import.meta.env.DEV && page === 'meals' && user && sessionNotice !== 'unavailable' && (
+                    <MealExplorer key={user.user_id} lang={lang} logoutBusy={logoutBusy}
+                        onBack={() => navigate('dashboard')}
+                        onExpired={() => {
+                            if (isCurrentPage('meals') && !logoutRef.current) clearSession('expired');
+                        }}
+                    />
+                )}
 
                 {page === 'reports' && user && sessionNotice !== 'unavailable' && (
                     <Reports key={user.user_id} lang={lang} start={reportStart}
