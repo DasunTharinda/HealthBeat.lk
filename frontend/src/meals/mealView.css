@@ -1,0 +1,13 @@
+.hb-meal-filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:.5rem 0 1.3rem}
+.hb-meal-filters button{font:inherit;font-weight:600;color:#104e56;background:white;border:1px solid #87b1b5;border-radius:2rem;min-height:44px;padding:.5rem 1rem;cursor:pointer;max-width:100%;white-space:normal}
+.hb-meal-filters button[aria-pressed=true]{background:#0c6870;border-color:#0c6870;color:white}
+.hb-meals :is(button,summary):focus-visible{outline:3px solid #1263ae;outline-offset:3px}
+.hb-goal,.hb-meal-grid .hb-guidance{display:table;border-radius:1rem;background:#e6f2fb;color:#12465a;padding:.2rem .65rem;font-size:.85rem;margin:.25rem 0 .6rem}
+.hb-meal-grid .hb-guidance[data-guide=Recommended]{color:#065a40;background:#dbf6e8}
+.hb-meal-grid .hb-guidance[data-guide=Limit]{color:#774400;background:#fff0c8}
+.hb-meal-grid .hb-guidance[data-guide=Avoid]{color:#902139;background:#ffe6eb}
+.hb-meal-grid{align-items:start}
+.hb-plan-details summary{cursor:pointer;padding:.75rem .2rem;color:#08636d;font-weight:650;border-top:1px solid #d4e5ea}
+.hb-plan-details:not([open]) summary span:nth-child(2),.hb-plan-details[open] summary span:first-child{display:none}
+.hb-plan-name{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.hb-plan-details dd+dd{margin-top:.75rem}

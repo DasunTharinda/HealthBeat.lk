@@ -1,0 +1,17 @@
+.hb-meals{max-width:1060px;margin:2rem auto;color:#123e57;overflow-wrap:anywhere}
+.hb-meals h1{margin:1.3rem 0 .35rem;font-size:clamp(1.6rem,4vw,2.2rem)}
+.hb-meals p{margin:.4rem 0 1.3rem;line-height:1.65}
+.hb-meal-empty,.hb-meal-grid article{border:1px solid #cee2e1;background:white;border-radius:16px;padding:1.3rem}
+.hb-meal-empty{text-align:center;padding:2rem 1rem;color:#106b70;background:#eff9f7}
+.hb-meal-empty h2{margin:.5rem 0;font-size:1.15rem}
+.hb-meal-demo{margin:1.25rem 0}
+.hb-meal-demo p{background:#fff4ce;border-left:4px solid #d79720;color:#674509;padding:.9rem;margin:1rem 0}
+.hb-meal-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr))}
+.hb-meal-grid h3{margin:0 0 .7rem;color:#123e57}
+.hb-meal-grid dl,.hb-meal-grid dd{margin:0}
+.hb-meal-grid dl div{padding:.75rem 0;border-top:1px solid #dfebeb}
+.hb-meal-grid dt,.hb-meal-grid small{display:block;font-size:.88rem;color:#416171}
+.hb-meal-grid dd{font-weight:600;line-height:1.65}
+.hb-meal-grid small{font-weight:400}
+.session-header-actions:has(.hb-meal-link){flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:680px){header:has(.hb-meal-link) .container{flex-wrap:wrap;gap:.5rem}.session-header-actions:has(.hb-meal-link){justify-content:flex-start;max-width:100%}}

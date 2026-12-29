@@ -551,3 +551,43 @@ For an optional local catalogue check, run `node --env-file=.env check-analysis.
 - Expand the colour demo. Verify that only invented examples receive Low, Normal and High labels.
 - At a narrow viewport, check wrapping and keyboard access to each disclosure. After logout, verify that a fresh request cannot retrieve the saved report.
 - Inspect untracked paths separately. After staging, run `git diff --cached --check` and review the full staged diff before committing.
+
+## Phase 5 — Meal plan verification
+
+Run these commands in PowerShell from the repository root with project dependencies installed. Leave HB_MEAL_TEST_DB unset for SQLite.
+
+```powershell
+node --test backend/test/mealPlans.test.js backend/test/mealPlanRoutes.test.js backend/test/mealBookmarks.test.js frontend/src/meals/demoMeals.test.mjs frontend/src/meals/explorer.test.mjs frontend/src/meals/mealView.test.mjs frontend/src/meals/bookmarks.test.mjs tests/mealPlans.integration.test.mjs tests/mealAccess.test.mjs
+Push-Location backend
+try { node --test } finally { Pop-Location }
+node --test "frontend/src/review/*.test.mjs" tests/reportAnalysis.integration.test.mjs
+npm --prefix frontend run build
+git diff --check HEAD
+```
+
+The backend suite repeats the backend meal tests. Check each command's exit status. Inspect untracked paths with git status --short --untracked-files=all and run git diff --cached --check after staging.
+
+### Optional local MySQL check
+
+Use a local development configuration with permission to create temporary tables. Keep credentials out of source control. The test creates randomly prefixed temporary tables on one connection, uses synthetic accounts and closes the connection at teardown. Never use production credentials. If a temporary grant was needed, have it removed after the run.
+
+```powershell
+Push-Location backend
+try {
+    $env:HB_MEAL_TEST_DB = 'temporary-mysql'
+    node --env-file=.env --test ../tests/mealPlans.integration.test.mjs
+} finally {
+    Remove-Item Env:HB_MEAL_TEST_DB -ErrorAction SilentlyContinue
+    Pop-Location
+}
+```
+
+The integration suite dispatches frontend requests to registered handlers with simulated authentication. It checks repeated saves and removals, fresh reads, localisation, ownership, revoked sessions and withdrawn plans. It does not exercise browser cookies or a deployed server.
+
+### Manual checks in development
+
+1. Open /meal-check.html before and after sign-in. Use Check API and expect 401 then 200.
+2. Open Meal plans from the dashboard. Verify the all-plans empty state and the three category empty states.
+3. Switch languages and open the three examples. Verify five slots per example, expandable details and no save controls.
+4. Toggle Saved plans. Verify the count, empty message and hidden examples. Toggle again to return.
+5. When reviewed content is available, save a plan, reload, verify account isolation and remove it. Record the browser result separately.

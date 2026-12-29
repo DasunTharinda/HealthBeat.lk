@@ -1,3 +1,4 @@
+import { mealText } from '../meals/explorer.mjs';
 import { words } from '../review/history.mjs';
 import React from 'react';
 import { loginMessages } from '../loginMessages.js';
@@ -30,6 +31,7 @@ export default function Dashboard({
     onLogout,
     onUploadReport,
     onReports,
+    onMeals,
     logoutBusy
 }) {
     const t = loginMessages[lang];
@@ -40,7 +42,7 @@ export default function Dashboard({
     const features = [
         { icon: 'scan', title: t.scanReport, description: t.scanDescription },
         { icon: 'reports', title: t.myReports, description: onReports ? words(lang).note : t.reportsDescription },
-        { icon: 'food', title: t.mealPlans, description: t.mealsDescription }
+        { icon: 'food', title: t.mealPlans, description: onMeals ? mealText(lang).intro : t.mealsDescription }
     ];
     return (
         <section className="hb-dashboard">
@@ -63,6 +65,10 @@ export default function Dashboard({
         disabled={logoutBusy}
     >
         {(reportMessages[lang] || reportMessages.en).upload}
+    </button>
+) : feature.icon === 'food' && onMeals ? (
+    <button type="button" className="primary" onClick={onMeals} disabled={logoutBusy}>
+        {mealText(lang).open}
     </button>
 ) : feature.icon === 'reports' && onReports ? (
     <button type="button" className="primary" onClick={onReports} disabled={logoutBusy}>

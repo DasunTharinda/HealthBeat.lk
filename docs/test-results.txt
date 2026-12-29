@@ -317,3 +317,18 @@ FBC #10 and FBS #11 showed four and one educational entries respectively in Engl
 A prior check showed the alternate PLT unit on #9 separately with no conversion.
 Earlier read-only MySQL inventory found five parameters with all bounds NULL.
 Clinical classification remained disabled. These observations do not establish clinical or translation approval.
+
+Phase 5 meal plans | Local verification on 2026-12-29
+Phase 5.8 temporary MySQL integration     8 passed after the permission fix
+Temporary CREATE TEMPORARY TABLES grant revoked after the run.
+Phase 5.9 meal and access checks         98 passed
+Backend regression                     227 passed, including backend meal tests again
+Other frontend and integration checks   54 passed
+No failed, skipped or cancelled tests in these runs. Counts overlap.
+Vite 7.3.8 build                        69 modules, 762 ms, passed
+git diff --check HEAD                   Passed before documentation changes for tracked files
+
+Development screenshots show signed-out 401, signed-in 200 with zero eligible plans,
+category empty states, layout previews and empty saved views in three languages.
+Save and remove were tested with synthetic fixtures. Browser persistence with reviewed
+content, clinical review and translation approval remain unverified.

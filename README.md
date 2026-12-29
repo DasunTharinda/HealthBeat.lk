@@ -802,3 +802,11 @@ In local development, open **My reports → View results** for a confirmed synth
 The development API checks ownership and session validity. The UI matches the analysis response against the saved report ID, type, test codes, decimal strings and units. Missing ranges and incompatible units have separate labels. The app keeps the saved units and performs no conversion.
 
 **Clinical classification remains disabled.** Adding database bounds alone cannot activate it. The [reference review](docs/reference-review.md) and translations are drafts. Use synthetic data only. See [testing instructions](docs/testing.md) for checks and limitations.
+
+## Phase 5 — Meal plans (development preview)
+
+Sign in to the local Vite app and open **Dashboard → Meal plans**. Browse in English, Sinhala or Tamil without uploading a report. The category buttons select exact matches. “Both conditions” selects combined plans. Toggle **Saved plans** to view your bookmarks or return to the catalogue.
+
+The preview uses the existing meal_plans, meal_items and user_saved_meal_plans tables. No migration or seed is included. The API checks validation metadata and translation completeness before showing a plan. Draft, unavailable and incomplete plans stay hidden. An empty catalogue is expected until eligible content exists. Layout examples cannot be saved and are independent of category filters.
+
+The interface and API are gated to development on the frontend and non-production on the backend. The feature does not infer a diagnosis or prescribe a diet from lab results. Clinical and translation review remain pending. See [testing instructions](docs/testing.md).
