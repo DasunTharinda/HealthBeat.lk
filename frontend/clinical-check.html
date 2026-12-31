@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthBeat.lk | Staff access check</title>
+<style>
+body{margin:0;background:#f5f9fa;font:1rem/1.6 system-ui;color:#123d55}
+header{background:#113e59;color:white;padding:1rem 5%}
+main{max-width:36rem;margin:8vh auto;padding:1.5rem}
+article{background:white;border:1px solid #ccdedd;border-radius:1rem;padding:1.5rem}
+h1{line-height:1.2;margin-top:0}output{display:block;font-weight:650;background:#edf6f6;padding:1rem;border-radius:.5rem;margin:1.25rem 0}
+button{font:inherit;color:white;background:#08656c;padding:.6rem 1rem;border:0;border-radius:.5rem;cursor:pointer}
+a{color:#07646c;display:inline-block;margin:.75rem}
+</style>
+<header><strong>HealthBeat.lk</strong>　/　Development</header>
+<main><article><h1>Staff access check</h1>
+Check the current HealthBeat session. This test reads permissions only.
+<output id="result" aria-live="polite">Waiting for check</output>
+<button id="check">Check again</button><a href="/">Open HealthBeat</a></article>
+<p>Patient accounts should receive HTTP 403 · STAFF_ONLY. Access to the workspace does not grant clinical approval rights.</p></main>
+<script type="module">
+import {checkWorkspace} from './src/clinicalAccess.mjs';
+const result=document.querySelector('#result'),button=document.querySelector('#check');
+async function run(){
+ if(button.disabled)return;
+ button.disabled=true;
+ result.textContent='Checking…';
+ try{
+   const r=await checkWorkspace(AbortSignal.timeout(10000));
+   result.textContent='HTTP '+r.status+' · '+(r.role??r.code);
+ }catch(e){
+   result.textContent=(e.status?'HTTP '+e.status+' · ':'')+'Check failed. Check the backend and retry.';
+ }finally{button.disabled=false;}
+}
+button.onclick=run;
+window.addEventListener('pageshow',run);
+</script></html>

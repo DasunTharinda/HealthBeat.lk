@@ -1,3 +1,4 @@
+import ClinicalPanel from './ClinicalPanel.jsx';
 import MealExplorer from './meals/MealExplorer.jsx';
 import { mealText } from './meals/explorer.mjs';
 import React, {
@@ -813,6 +814,10 @@ function goUploadReport() {
                 )}
 
                 {/* User Profile Page */}
+
+                {import.meta.env.DEV && page === 'dashboard' && user && sessionNotice !== 'unavailable' && (
+                    <ClinicalPanel key={user.user_id} lang={lang} logoutBusy={logoutBusy} />
+                )}
 
                 {import.meta.env.DEV && page === 'meals' && user && sessionNotice !== 'unavailable' && (
                     <MealExplorer key={user.user_id} lang={lang} logoutBusy={logoutBusy}

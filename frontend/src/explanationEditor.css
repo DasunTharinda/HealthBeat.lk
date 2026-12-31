@@ -1,0 +1,9 @@
+.hb-exp{margin-top:1rem;border-top:1px solid #bedad9;padding-top:.75rem}
+.hb-exp button{margin:.4rem .6rem .4rem 0;white-space:normal}
+.hb-exp fieldset,.hb-exp article{min-width:0;background:white;padding:1rem;border:1px solid #c9dfdf;border-radius:12px;margin:.75rem 0}
+.hb-exp-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:.8rem}
+.hb-exp label{display:block;font-weight:600;margin:.5rem 0}
+.hb-exp select,.hb-exp textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #89acb2;border-radius:8px;padding:.65rem;font:inherit;font-weight:400;color:#123f56;background:white;resize:vertical}
+.hb-exp summary{padding:.6rem 0;cursor:pointer;color:#00666a}
+.hb-exp article p{white-space:pre-wrap}
+.hb-exp [role=status]:not(:empty){background:#fff2ca;padding:.75rem;border-radius:8px}
