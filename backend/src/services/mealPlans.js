@@ -16,7 +16,9 @@ const query = `SELECT p.plan_id,p.condition_type,p.title_en,p.title_si,p.title_t
     AND LENGTH(TRIM(p.validated_by))>0 AND p.validated_at IS NOT NULL
     AND p.validated_at<=CURRENT_TIMESTAMP`;
 
+const sample=s=>/\b(?:test only|test item|test plan|demo|dummy|placeholder|sample only|testing purposes)\b|පරීක්ෂාව සඳහා පමණි|சோதனைக்கு மட்டும்/i.test(s);
 function localize(rows,lang){
+    if(rows.some(row=>Object.values(row).some(value=>typeof value==="string"&&sample(value)))) return null;
     const first=rows[0];
     if(!validId(first.plan_id) || !conditions.includes(first.condition_type) ||
        !complete(first,'title') || !complete(first,'summary')) return null;

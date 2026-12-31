@@ -1,0 +1,6 @@
+.hb-queue{overflow-wrap:anywhere}
+.hb-queue .hb-lock{background:#fff3cf;color:#69460c;padding:.65rem .9rem;border-radius:.5rem;margin:.7rem 0}
+.hb-queue section{min-width:0;background:#f4f9fa;border-radius:.65rem;padding:.85rem}
+.hb-queue h4{color:#07676c;margin:0 0 .7rem}
+.hb-queue section div{border-top:1px solid #cedfe4;padding-top:.65rem}
+.hb-queue input[type=checkbox]{width:auto;accent-color:#07676c}

@@ -1,0 +1,10 @@
+.hb-clinical{max-width:1060px;margin:1rem auto 1.5rem;color:#113e59;background:#eff8f7;border:1px solid #c6e0dd;border-radius:16px;padding:clamp(14px,3vw,26px);overflow-wrap:anywhere}
+.hb-clinical>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:transparent;color:inherit;padding:0;position:static}
+.hb-clinical h2,.hb-clinical h3{margin:0;line-height:1.45}
+.hb-clinical small{color:#35636a;font-size:.9rem}
+.hb-clinical-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:16px 0}
+.hb-clinical-grid article{padding:18px;border:1px solid #d7e5e5;border-radius:12px;background:white}
+.hb-clinical dl{margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hb-clinical dt{font-size:.9rem;color:#455f71}
+.hb-clinical dd{margin:0;font-size:1.7rem;font-weight:700}
+.hb-clinical dl div+div{border-left:1px solid #dce8e7;padding-left:12px;color:#08676a}

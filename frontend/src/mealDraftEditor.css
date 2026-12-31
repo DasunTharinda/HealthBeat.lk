@@ -1,0 +1,7 @@
+.hb-meal-edit{overflow-wrap:anywhere}
+.hb-meal-edit .hb-exp-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.hb-meal-edit fieldset fieldset{background:#f6fafb;padding:.8rem}
+.hb-meal-edit legend{font-weight:700;padding:0 .45rem;color:#07666a}
+.hb-meal-edit button:disabled{opacity:.6}
+.hb-meal-edit h3{scroll-margin-top:6rem}
+.hb-meal-edit .hb-remove{color:#982419;border-color:#982419;background:white}

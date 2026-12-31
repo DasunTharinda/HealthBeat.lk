@@ -1,3 +1,9 @@
+import { mountPatientExplanations } from './routes/patientExplanations.js';
+import { mountReviewQueue } from './routes/clinicalReview.js';
+import { mountMealDrafts } from './routes/mealDraftRoutes.js';
+import { mountExplanations } from './routes/explanationRoutes.js';
+import { mountClinicalSummary } from './routes/clinicalSummary.js';
+import { mountClinical } from './routes/clinicalRoutes.js';
 import { mountBookmarks } from './routes/mealBookmarks.js';
 import { mountMealPlans } from './routes/mealPlanRoutes.js';
 import { mountAnalysis } from './routes/analysisRoutes.js';
@@ -52,6 +58,12 @@ if (process.env.NODE_ENV !== 'production') {
     mountAnalysis(app, pool, requireAuth);
     mountMealPlans(app, pool, requireAuth);
     mountBookmarks(app, pool, requireAuth);
+    mountClinical(app, pool, requireAuth);
+    mountClinicalSummary(app, pool, requireAuth);
+    mountExplanations(app, pool, requireAuth);
+    mountMealDrafts(app, pool, requireAuth);
+    mountReviewQueue(app, pool, requireAuth);
+    mountPatientExplanations(app, pool, requireAuth);
     app.use(
         '/api/reports',
         createOcrRouter(pool, requireAuth)
